@@ -114,8 +114,8 @@ const deliveryChallanSchema = new mongoose.Schema({
   // સ્ટેટસ: ડિલિવર થયેલ (Delivered), પેમેન્ટ મળેલ (Payment Received)
   status: {
     type: String,
-    enum: ['Delivered', 'Payment Received', 'Pending Bill', 'Billed', 'Returned'],
-    default: 'Delivered'
+    default: 'Delivered',
+    trim: true
   },
   // જો બિલ બની ગયું હોય તો તે બિલ સાથે લિંક
   linkedBillId: {
