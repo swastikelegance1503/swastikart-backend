@@ -209,7 +209,7 @@ const challanSchema = new mongoose.Schema({
   },
   status: {
     type: String,
-    enum: ['Pending', 'Paid', 'Partially Paid', 'Cancelled'],
+    enum: ['Pending', 'Payment Received', 'Paid', 'Partially Paid', 'Cancelled'],
     default: 'Pending'
   },
   // Google Drive સિંક સ્ટેટસ (swastikelegance065@gmail.com)
