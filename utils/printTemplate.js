@@ -74,8 +74,8 @@ export function generateChallanPrintHtml(challan) {
     ? (bank.branch || 'Varachha Road, Surat')
     : (bank.branch || 'Ring Road, Surat');
 
-  // 17 rows ensures full A4 page fit with larger readable rows and zero blank gap
-  const rowsCount = Math.max(17, (challan.items || []).length);
+  // 15 rows ensures clean A4 page fit with larger readable text and zero blank gap
+  const rowsCount = Math.max(15, (challan.items || []).length);
   const rowsHtml = [];
 
   for (let i = 0; i < rowsCount; i++) {
@@ -196,6 +196,7 @@ export function generateChallanPrintHtml(challan) {
     }
     .header-table {
       width: 100%;
+      table-layout: fixed;
       border-collapse: collapse;
       margin-bottom: 6px;
       position: relative;
@@ -204,14 +205,16 @@ export function generateChallanPrintHtml(challan) {
     .brand-section {
       vertical-align: top;
       width: 55%;
+      padding-right: 10px;
     }
     .brand-tagline {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       color: #b71c1c;
       font-style: italic;
-      margin-top: 2px;
-      white-space: nowrap;
+      margin-top: 3px;
+      text-align: right;
+      white-space: normal;
     }
     .gstin-pill {
       display: inline-block;
@@ -219,23 +222,26 @@ export function generateChallanPrintHtml(challan) {
       color: #ffffff;
       padding: 3px 10px;
       border-radius: 4px;
-      font-size: 11.5px;
+      font-size: 12.5px;
       font-weight: bold;
       margin-top: 5px;
       letter-spacing: 0.5px;
       white-space: nowrap;
     }
     .header-contact {
+      width: 45%;
       text-align: right;
-      font-size: 11px;
+      font-size: 12px;
       line-height: 1.4;
       vertical-align: top;
-      white-space: nowrap;
+      white-space: normal;
+      word-wrap: break-word;
     }
     .contact-phone {
       font-weight: bold;
       color: #0f172a;
-      font-size: 12.5px;
+      font-size: 13.5px;
+      white-space: nowrap;
     }
     .details-box {
       border: 1px solid #b71c1c;
@@ -244,24 +250,29 @@ export function generateChallanPrintHtml(challan) {
       padding: 6px 12px;
       margin-top: 6px;
       margin-bottom: 6px;
-      font-size: 12px;
+      font-size: 13px;
       background: #fffafa;
       position: relative;
       z-index: 1;
     }
     .details-left {
       width: 65%;
+      min-width: 0;
       line-height: 1.55;
+      padding-right: 8px;
     }
     .details-right {
       width: 35%;
+      min-width: 0;
       line-height: 1.55;
       text-align: right;
     }
     .detail-row {
       display: flex;
+      align-items: baseline;
+      min-width: 0;
       margin-bottom: 1px;
-      white-space: nowrap;
+      white-space: normal;
     }
     .detail-label {
       font-weight: bold;
@@ -272,12 +283,17 @@ export function generateChallanPrintHtml(challan) {
     .detail-val {
       font-weight: 600;
       color: #0f172a;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      white-space: normal;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+    .details-right .detail-row,
+    .details-right .detail-val {
       white-space: nowrap;
     }
     .items-table {
       width: 100%;
+      table-layout: fixed;
       flex: 1 1 auto;
       height: 100%;
       border-collapse: collapse;
@@ -293,7 +309,7 @@ export function generateChallanPrintHtml(challan) {
       background: #b71c1c !important;
       color: #ffffff !important;
       padding: 6px 8px;
-      font-size: 12.5px;
+      font-size: 13.5px;
       font-weight: 700;
       border: 1px solid #b71c1c;
       text-transform: uppercase;
@@ -302,22 +318,21 @@ export function generateChallanPrintHtml(challan) {
     .items-table td {
       border: 1px solid #fca5a5;
       padding: 5px 8px;
-      font-size: 13px;
+      font-size: 14px;
       line-height: 1.3;
     }
     .item-row td {
-      height: 31px;
+      height: 33px;
     }
     .empty-row td {
-      height: 31px;
+      height: 33px;
     }
     .item-particulars {
       font-weight: 600;
       color: #111;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 340px;
+      white-space: normal;
+      word-break: break-word;
+      overflow-wrap: anywhere;
     }
     .text-center { text-align: center; }
     .text-right { text-align: right; }
@@ -325,6 +340,7 @@ export function generateChallanPrintHtml(challan) {
 
     .summary-table {
       width: 100%;
+      table-layout: fixed;
       border-collapse: collapse;
       margin-top: 0px;
       border: 1.5px solid #b71c1c;
@@ -337,7 +353,7 @@ export function generateChallanPrintHtml(challan) {
       vertical-align: top;
       padding: 7px 12px;
       border-right: 1.5px solid #b71c1c;
-      font-size: 11px;
+      font-size: 12px;
     }
     .summary-right {
       width: 44%;
@@ -347,19 +363,20 @@ export function generateChallanPrintHtml(challan) {
     .bank-details-title {
       font-weight: bold;
       color: #b71c1c;
-      font-size: 11.5px;
+      font-size: 12.5px;
       margin-bottom: 2px;
     }
     .bank-row {
       line-height: 1.4;
-      white-space: nowrap;
+      white-space: normal;
+      word-break: break-word;
     }
     .tax-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       padding: 4.5px 10px;
-      font-size: 12px;
+      font-size: 13px;
       border-bottom: 1px solid #fecaca;
       white-space: nowrap;
     }
@@ -368,7 +385,7 @@ export function generateChallanPrintHtml(challan) {
       justify-content: space-between;
       align-items: center;
       padding: 7px 10px;
-      font-size: 14px;
+      font-size: 15px;
       font-weight: bold;
       background: #b71c1c !important;
       color: #ffffff !important;
@@ -379,7 +396,7 @@ export function generateChallanPrintHtml(challan) {
       justify-content: space-between;
       align-items: flex-end;
       margin-top: 12px;
-      font-size: 11.5px;
+      font-size: 12.5px;
       position: relative;
       z-index: 1;
       white-space: nowrap;
@@ -388,7 +405,7 @@ export function generateChallanPrintHtml(challan) {
       text-align: right;
     }
     .terms-box {
-      font-size: 9.5px;
+      font-size: 10.5px;
       color: #475569;
       line-height: 1.3;
       margin-top: 5px;
@@ -429,17 +446,17 @@ export function generateChallanPrintHtml(challan) {
       <table class="header-table">
         <tr>
           <td class="brand-section">
-            <div style="margin-bottom: 2px;">
-              <img src="${logoBase64}" style="max-height: 50px; max-width: 240px; object-fit: contain; display: block;" alt="${firmName}" />
+            <div style="margin-bottom: 4px;">
+              <img src="${logoBase64}" style="max-height: 66px; max-width: 280px; width: auto; object-fit: contain; display: block;" alt="${firmName}" />
             </div>
-            <div class="brand-tagline">${tagline}</div>
             ${bannerPill}
           </td>
           <td class="header-contact">
-            ${ownerName ? `<div style="font-weight: bold; color: #0f172a; font-size: 12.5px; margin-bottom: 1px;">${ownerName}</div>` : ''}
+            ${ownerName ? `<div style="font-weight: bold; color: #0f172a; font-size: 13.5px; margin-bottom: 1px;">${ownerName}</div>` : ''}
             <div class="contact-phone">Mo. ${mobile1}</div>
             <div class="contact-phone">Mo. ${mobile2}</div>
-            <div style="margin-top: 2px; color: #334155; font-size: 10px;">${address}</div>
+            <div style="margin-top: 3px; color: #334155; font-size: 11.5px; line-height: 1.35;">${address}</div>
+            <div class="brand-tagline">${tagline}</div>
           </td>
         </tr>
       </table>
@@ -470,7 +487,7 @@ export function generateChallanPrintHtml(challan) {
         <div class="details-right">
           <div class="detail-row" style="justify-content: flex-end;">
             <span class="detail-label" style="text-align: right; min-width: auto; margin-right: 6px;">Bill No. :-</span>
-            <span class="detail-val" style="color: #b71c1c; font-size: 15px; font-weight: bold;">${challan.billNo || '1'}</span>
+            <span class="detail-val" style="color: #b71c1c; font-size: 16px; font-weight: bold;">${challan.billNo || '1'}</span>
           </div>
           <div class="detail-row" style="justify-content: flex-end;">
             <span class="detail-label" style="text-align: right; min-width: auto; margin-right: 6px;">Ch. No. :-</span>
@@ -486,7 +503,7 @@ export function generateChallanPrintHtml(challan) {
       <table class="items-table">
         <thead>
           <tr>
-            <th style="width: 6%;">Sr. No.</th>
+            <th style="width: 6%;">No.</th>
             <th style="width: 52%; text-align: left; padding-left: 8px;">Particulars</th>
             <th style="width: 12%;">Qty.</th>
             <th style="width: 14%; text-align: right; padding-right: 8px;">Rate</th>
@@ -562,7 +579,7 @@ export function generateChallanPrintHtml(challan) {
         <span style="margin-left: 14px; font-weight: bold; color: #64748b;">E. & O. E.</span>
       </div>
       <div class="sign-authority">
-        <div style="font-weight: bold; color: #b71c1c; font-size: 12.5px;">For, ${firmName}</div>
+        <div style="font-weight: bold; color: #b71c1c; font-size: 13.5px;">For, ${firmName}</div>
         <div style="margin-top: 24px; font-weight: 700; color: #1e293b;">Propriter/Authority</div>
       </div>
     </div>

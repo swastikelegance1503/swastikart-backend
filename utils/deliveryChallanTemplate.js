@@ -50,7 +50,7 @@ export function generateDeliveryChallanPrintHtml(challan) {
       rowsHtml += `
         <tr style="height: 27px;">
           <td style="border-right: 1.5px solid #c62828; border-bottom: 1px solid #ffcdd2; text-align: center; font-size: 12px; font-weight: bold; color: #222; padding: 2px 3px; white-space: nowrap;">${item.srNo || i + 1}</td>
-          <td style="border-right: 1.5px solid #c62828; border-bottom: 1px solid #ffcdd2; padding: 2px 6px; font-size: 12.5px; font-weight: 600; color: #111; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 280px;">${item.particulars || ''}</td>
+          <td style="border-right: 1.5px solid #c62828; border-bottom: 1px solid #ffcdd2; padding: 2px 6px; font-size: 12.5px; font-weight: 600; color: #111; white-space: normal; word-break: break-word; overflow-wrap: anywhere;">${item.particulars || ''}</td>
           <td style="border-right: 1.5px solid #c62828; border-bottom: 1px solid #ffcdd2; text-align: center; font-size: 12.5px; font-weight: bold; color: #111; padding: 2px 3px; white-space: nowrap;">${item.qty || ''}</td>
           <td style="border-right: 1.5px solid #c62828; border-bottom: 1px solid #ffcdd2; text-align: right; padding: 2px 6px; font-size: 12.5px; color: #222; white-space: nowrap;">${item.rate ? Number(item.rate).toFixed(2) : ''}</td>
           <td style="border-bottom: 1px solid #ffcdd2; text-align: right; padding: 2px 6px; font-size: 12.5px; font-weight: bold; color: #111; white-space: nowrap;">${item.amount ? Number(item.amount).toFixed(2) : ''}</td>
@@ -78,7 +78,7 @@ export function generateDeliveryChallanPrintHtml(challan) {
       <!-- Header: Logo (Left) + Centered Delivery Challan + Contact (Right) -->
       <div class="header-layout">
         <div class="header-left">
-          <img src="${logoBase64}" style="max-height: 44px; max-width: 190px; object-fit: contain; display: block;" alt="${firmTitle}" />
+          <img src="${logoBase64}" style="max-height: 62px; max-width: 235px; object-fit: contain; display: block;" alt="${firmTitle}" />
         </div>
         <div class="header-center">
           <span class="challan-title-pill">Delivery Challan</span>
@@ -98,10 +98,10 @@ export function generateDeliveryChallanPrintHtml(challan) {
         <div class="party-section">
           <div class="party-line">
             <span style="color: #c62828; font-weight: 800; width: 32px; white-space: nowrap; font-size: 11px;">M/s.</span>
-            <span style="font-weight: 800; font-size: 12px; color: #111; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1;">${challan.merchantName || ''}</span>
+            <span style="font-weight: 800; font-size: 12px; color: #111; white-space: normal; word-break: break-word; overflow-wrap: anywhere; flex: 1;">${challan.merchantName || ''}</span>
           </div>
           <div class="party-line">
-            <span style="font-size: 10px; font-weight: 600; color: #333; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1;">${challan.merchantAddress || ''}</span>
+            <span style="font-size: 10px; font-weight: 600; color: #333; white-space: normal; word-break: break-word; overflow-wrap: anywhere; flex: 1;">${challan.merchantAddress || ''}</span>
           </div>
           <div class="party-line" style="border-bottom: none; margin-bottom: 0;">
             <span style="color: #c62828; font-weight: 800; margin-right: 4px; white-space: nowrap; font-size: 10.5px;">City:</span>
@@ -258,24 +258,25 @@ export function generateDeliveryChallanPrintHtml(challan) {
       z-index: 1;
     }
     .header-left {
-      flex: 1.1;
+      flex: 1.25;
       display: flex;
       align-items: center;
     }
     .header-center {
-      flex: 1;
+      flex: 0.85;
       display: flex;
       justify-content: center;
       align-items: center;
     }
     .header-right {
       flex: 1.2;
+      min-width: 0;
       text-align: right;
       font-size: 9.5px;
       color: #c62828;
       line-height: 1.25;
       font-weight: 600;
-      white-space: nowrap;
+      white-space: normal;
     }
     .header-right .mobiles {
       font-weight: 800;
@@ -289,13 +290,14 @@ export function generateDeliveryChallanPrintHtml(challan) {
       font-size: 9px;
       font-weight: 700;
       margin-top: 1px;
-      white-space: nowrap;
+      white-space: normal;
     }
     .header-right .address {
       font-size: 8px;
       color: #c62828;
       margin-top: 1px;
-      white-space: nowrap;
+      white-space: normal;
+      word-break: break-word;
     }
     .party-meta-grid {
       display: flex;
@@ -306,17 +308,18 @@ export function generateDeliveryChallanPrintHtml(challan) {
     }
     .party-section {
       flex: 1.35;
+      min-width: 0;
       padding: 1px 5px 1px 0;
       font-size: 11px;
     }
     .party-line {
       display: flex;
-      align-items: flex-end;
+      align-items: baseline;
       border-bottom: 1px solid #c62828;
       padding-bottom: 1px;
       margin-bottom: 1.5px;
       min-height: 16px;
-      white-space: nowrap;
+      white-space: normal;
     }
     .meta-section {
       flex: 0.95;
@@ -342,6 +345,7 @@ export function generateDeliveryChallanPrintHtml(challan) {
     }
     .table-container {
       width: 100%;
+      table-layout: fixed;
       border-collapse: collapse;
       position: relative;
       z-index: 1;
@@ -387,7 +391,7 @@ export function generateDeliveryChallanPrintHtml(challan) {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      margin-top: 24px;
+      margin-top: 20px;
       font-size: 10.5px;
       font-weight: 800;
       color: #c62828;
