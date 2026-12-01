@@ -74,8 +74,8 @@ export function generateChallanPrintHtml(challan) {
     ? (bank.branch || 'Varachha Road, Surat')
     : (bank.branch || 'Ring Road, Surat');
 
-  // 13 rows ensures proportional fit on Full A4 Page
-  const rowsCount = Math.max(13, (challan.items || []).length);
+  // 17 rows ensures full A4 page fit with larger readable rows and zero blank gap
+  const rowsCount = Math.max(17, (challan.items || []).length);
   const rowsHtml = [];
 
   for (let i = 0; i < rowsCount; i++) {
@@ -120,7 +120,7 @@ export function generateChallanPrintHtml(challan) {
   <style>
     @page {
       size: A4 portrait;
-      margin: 8mm 10mm;
+      margin: 6mm 8mm;
     }
     * {
       box-sizing: border-box;
@@ -132,7 +132,6 @@ export function generateChallanPrintHtml(challan) {
       margin: 0;
       padding: 0;
       width: 100%;
-      height: 100%;
       background: #fff;
       color: #111;
       -webkit-font-smoothing: antialiased;
@@ -164,16 +163,20 @@ export function generateChallanPrintHtml(challan) {
     }
     .bill-container {
       width: 100%;
-      min-height: 100%;
+      min-height: 282mm;
       margin: 0;
       background: #ffffff;
       border: 2px solid #b71c1c;
-      padding: 14px 18px;
+      padding: 5mm 7mm;
       position: relative;
       box-sizing: border-box;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+    }
+    .bill-main-content {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
     }
     .bill-container::before {
       content: "";
@@ -275,17 +278,22 @@ export function generateChallanPrintHtml(challan) {
     }
     .items-table {
       width: 100%;
+      flex: 1 1 auto;
+      height: 100%;
       border-collapse: collapse;
       margin-top: 4px;
       border: 1.5px solid #b71c1c;
       position: relative;
       z-index: 1;
     }
+    .items-table thead tr {
+      height: 32px;
+    }
     .items-table th {
       background: #b71c1c !important;
       color: #ffffff !important;
-      padding: 6px 6px;
-      font-size: 11.5px;
+      padding: 6px 8px;
+      font-size: 12.5px;
       font-weight: 700;
       border: 1px solid #b71c1c;
       text-transform: uppercase;
@@ -293,15 +301,15 @@ export function generateChallanPrintHtml(challan) {
     }
     .items-table td {
       border: 1px solid #fca5a5;
-      padding: 4.5px 8px;
-      font-size: 11.5px;
-      line-height: 1.25;
+      padding: 5px 8px;
+      font-size: 13px;
+      line-height: 1.3;
     }
     .item-row td {
-      height: 25px;
+      height: 31px;
     }
     .empty-row td {
-      height: 25px;
+      height: 31px;
     }
     .item-particulars {
       font-weight: 600;
@@ -309,7 +317,7 @@ export function generateChallanPrintHtml(challan) {
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 320px;
+      max-width: 340px;
     }
     .text-center { text-align: center; }
     .text-right { text-align: right; }
@@ -329,7 +337,7 @@ export function generateChallanPrintHtml(challan) {
       vertical-align: top;
       padding: 7px 12px;
       border-right: 1.5px solid #b71c1c;
-      font-size: 10.5px;
+      font-size: 11px;
     }
     .summary-right {
       width: 44%;
@@ -339,7 +347,7 @@ export function generateChallanPrintHtml(challan) {
     .bank-details-title {
       font-weight: bold;
       color: #b71c1c;
-      font-size: 11px;
+      font-size: 11.5px;
       margin-bottom: 2px;
     }
     .bank-row {
@@ -350,8 +358,8 @@ export function generateChallanPrintHtml(challan) {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 3px 10px;
-      font-size: 11px;
+      padding: 4.5px 10px;
+      font-size: 12px;
       border-bottom: 1px solid #fecaca;
       white-space: nowrap;
     }
@@ -359,8 +367,8 @@ export function generateChallanPrintHtml(challan) {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 6px 10px;
-      font-size: 13.5px;
+      padding: 7px 10px;
+      font-size: 14px;
       font-weight: bold;
       background: #b71c1c !important;
       color: #ffffff !important;
@@ -371,7 +379,7 @@ export function generateChallanPrintHtml(challan) {
       justify-content: space-between;
       align-items: flex-end;
       margin-top: 12px;
-      font-size: 11px;
+      font-size: 11.5px;
       position: relative;
       z-index: 1;
       white-space: nowrap;
@@ -380,10 +388,10 @@ export function generateChallanPrintHtml(challan) {
       text-align: right;
     }
     .terms-box {
-      font-size: 9px;
+      font-size: 9.5px;
       color: #475569;
-      line-height: 1.35;
-      margin-top: 6px;
+      line-height: 1.3;
+      margin-top: 5px;
       border-top: 1px dashed #f87171;
       padding-top: 3px;
     }
@@ -401,7 +409,8 @@ export function generateChallanPrintHtml(challan) {
         border: 2px solid #b71c1c !important;
         box-shadow: none !important;
         max-width: 100% !important;
-        padding: 6mm 8mm !important;
+        min-height: 282mm !important;
+        padding: 5mm 7mm !important;
       }
     }
   </style>
@@ -416,7 +425,7 @@ export function generateChallanPrintHtml(challan) {
   </div>
 
   <div class="bill-container">
-    <div>
+    <div class="bill-main-content">
       <table class="header-table">
         <tr>
           <td class="brand-section">

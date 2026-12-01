@@ -48,17 +48,17 @@ export function generateDeliveryChallanPrintHtml(challan) {
     const item = items[i];
     if (item) {
       rowsHtml += `
-        <tr style="height: 24px;">
-          <td style="border-right: 1.5px solid #c62828; border-bottom: 1px solid #ffcdd2; text-align: center; font-size: 10.5px; font-weight: bold; color: #222; padding: 1px 2px; white-space: nowrap;">${item.srNo || i + 1}</td>
-          <td style="border-right: 1.5px solid #c62828; border-bottom: 1px solid #ffcdd2; padding: 1px 6px; font-size: 11px; font-weight: 600; color: #111; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 280px;">${item.particulars || ''}</td>
-          <td style="border-right: 1.5px solid #c62828; border-bottom: 1px solid #ffcdd2; text-align: center; font-size: 11px; font-weight: bold; color: #111; padding: 1px 2px; white-space: nowrap;">${item.qty || ''}</td>
-          <td style="border-right: 1.5px solid #c62828; border-bottom: 1px solid #ffcdd2; text-align: right; padding: 1px 6px; font-size: 11px; color: #222; white-space: nowrap;">${item.rate ? Number(item.rate).toFixed(2) : ''}</td>
-          <td style="border-bottom: 1px solid #ffcdd2; text-align: right; padding: 1px 6px; font-size: 11px; font-weight: bold; color: #111; white-space: nowrap;">${item.amount ? Number(item.amount).toFixed(2) : ''}</td>
+        <tr style="height: 27px;">
+          <td style="border-right: 1.5px solid #c62828; border-bottom: 1px solid #ffcdd2; text-align: center; font-size: 12px; font-weight: bold; color: #222; padding: 2px 3px; white-space: nowrap;">${item.srNo || i + 1}</td>
+          <td style="border-right: 1.5px solid #c62828; border-bottom: 1px solid #ffcdd2; padding: 2px 6px; font-size: 12.5px; font-weight: 600; color: #111; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 280px;">${item.particulars || ''}</td>
+          <td style="border-right: 1.5px solid #c62828; border-bottom: 1px solid #ffcdd2; text-align: center; font-size: 12.5px; font-weight: bold; color: #111; padding: 2px 3px; white-space: nowrap;">${item.qty || ''}</td>
+          <td style="border-right: 1.5px solid #c62828; border-bottom: 1px solid #ffcdd2; text-align: right; padding: 2px 6px; font-size: 12.5px; color: #222; white-space: nowrap;">${item.rate ? Number(item.rate).toFixed(2) : ''}</td>
+          <td style="border-bottom: 1px solid #ffcdd2; text-align: right; padding: 2px 6px; font-size: 12.5px; font-weight: bold; color: #111; white-space: nowrap;">${item.amount ? Number(item.amount).toFixed(2) : ''}</td>
         </tr>
       `;
     } else {
       rowsHtml += `
-        <tr style="height: 24px;">
+        <tr style="height: 27px;">
           <td style="border-right: 1.5px solid #c62828; border-bottom: 1px solid #ffcdd2;">&nbsp;</td>
           <td style="border-right: 1.5px solid #c62828; border-bottom: 1px solid #ffcdd2;">&nbsp;</td>
           <td style="border-right: 1.5px solid #c62828; border-bottom: 1px solid #ffcdd2;">&nbsp;</td>
@@ -139,14 +139,14 @@ export function generateDeliveryChallanPrintHtml(challan) {
         <tbody>
           ${rowsHtml}
           <!-- Summary Row -->
-          <tr style="height: 22px; border-top: 1.5px solid #c62828; border-bottom: 1.5px solid #c62828;">
+          <tr style="height: 24px; border-top: 1.5px solid #c62828; border-bottom: 1.5px solid #c62828;">
             <td style="border-right: 1.5px solid #c62828; background: #fff;"></td>
             <td class="summary-box" style="border-right: 1.5px solid #fff;">Total</td>
-            <td style="border-right: 1.5px solid #c62828; text-align: center; font-size: 11.5px; font-weight: 900; color: #111; background: #fff; white-space: nowrap; padding: 1px;">
+            <td style="border-right: 1.5px solid #c62828; text-align: center; font-size: 12.5px; font-weight: 900; color: #111; background: #fff; white-space: nowrap; padding: 2px;">
               ${challan.totalQty || 0}
             </td>
             <td class="summary-box" style="border-right: 1.5px solid #fff;">Net. Amo.</td>
-            <td style="text-align: right; padding-right: 6px; font-size: 12px; font-weight: 900; color: #111; background: #fff; white-space: nowrap;">
+            <td style="text-align: right; padding-right: 6px; font-size: 13px; font-weight: 900; color: #111; background: #fff; white-space: nowrap;">
               ₹ ${formatCurrency(challan.netAmount || 0)}
             </td>
           </tr>
@@ -195,10 +195,12 @@ export function generateDeliveryChallanPrintHtml(challan) {
     .a4-sheet {
       width: 100%;
       max-width: 760px;
+      min-height: 285mm;
       margin: 0 auto;
       box-sizing: border-box;
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
     }
     .slip-wrapper {
       width: 100%;
@@ -343,20 +345,20 @@ export function generateDeliveryChallanPrintHtml(challan) {
       border-collapse: collapse;
       position: relative;
       z-index: 1;
-      font-size: 10.5px;
+      font-size: 12px;
     }
     .table-header {
       background-color: #c62828 !important;
       color: #ffffff !important;
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 800;
       text-transform: uppercase;
-      height: 20px;
+      height: 22px;
       white-space: nowrap;
     }
     .table-header th {
       border-right: 1.5px solid #ffffff;
-      padding: 1px 4px;
+      padding: 2px 4px;
     }
     .table-header th:last-child {
       border-right: none;
@@ -364,7 +366,7 @@ export function generateDeliveryChallanPrintHtml(challan) {
     .summary-box {
       background-color: #c62828 !important;
       color: #ffffff !important;
-      font-size: 10.5px;
+      font-size: 11.5px;
       font-weight: 800;
       text-align: center;
       letter-spacing: 0.5px;
@@ -374,7 +376,7 @@ export function generateDeliveryChallanPrintHtml(challan) {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 9.5px;
+      font-size: 10px;
       font-weight: 800;
       color: #c62828;
       white-space: nowrap;
@@ -385,8 +387,8 @@ export function generateDeliveryChallanPrintHtml(challan) {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      margin-top: 38px;
-      font-size: 10px;
+      margin-top: 24px;
+      font-size: 10.5px;
       font-weight: 800;
       color: #c62828;
       white-space: nowrap;
@@ -398,8 +400,8 @@ export function generateDeliveryChallanPrintHtml(challan) {
       align-items: center;
       justify-content: center;
       position: relative;
-      margin: 6px 0;
-      padding: 2px 0;
+      margin: 4px 0;
+      padding: 1px 0;
       page-break-inside: avoid;
       break-inside: avoid;
     }
@@ -431,7 +433,9 @@ export function generateDeliveryChallanPrintHtml(challan) {
       .a4-sheet {
         width: 100% !important;
         max-width: 100% !important;
+        min-height: 285mm !important;
         height: auto !important;
+        justify-content: space-between !important;
         margin: 0 !important;
         padding: 0 !important;
       }
